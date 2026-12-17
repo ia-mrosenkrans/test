@@ -1,11 +1,10 @@
----
-title: "Hosted/Multi-tenant Ignition Cloud Edition Guidance"
-description: "Considerations, roles, and risks for stakeholders planning hosted or multi-tenant Ignition Cloud Edition applications."
----
+# Hosted/Multi-tenant Ignition Cloud Edition Guidance (2027 update draft)
 
-# Hosted/Multi-tenant Ignition Cloud Edition Guidance
+Dec 10, 2026 · @Margarita Rosenkrans
 
 > Considerations, roles, and risks for stakeholders planning hosted or multi-tenant Ignition Cloud Edition applications.
+
+*Draft of the 2027 light update. Highlighted text is new or changed from the GitHub source.*
 
 ## Introduction
 
@@ -21,7 +20,7 @@ This guide is provided to orient stakeholders to considerations and risks associ
 
 **Ignition Application** (Application). A custom Ignition-based runtime application. Access may be shared for the benefit of third parties. This often refers to an Ignition Perspective project running in a modern web browser.
 
-**Privileged Ignition Access** (Privileged Access). Privileged access within an Ignition system offers "Application Design" (Designer role), "Ignition Configuration" (Gateway config role)<mark>, Gateway API access (API keys), or Secrets Management access</mark>. Privileged access is limited to a single End User and designated trusted parties on a per-license basis.
+**Privileged Ignition Access** (Privileged Access). Privileged access within an Ignition system offers "Application Design" (Designer role), "Ignition Configuration" (Gateway config role), "API Access" (API keys), or "Secrets Management" (secrets access). Privileged access is limited to a single End User and designated trusted parties on a per-license basis.
 
 **End User** (EU). An organization who uses Ignition Applications. EUs are often the Ignition licensee. EUs may or may not have Privileged Ignition Access. Multiple organizations with a business relationship may qualify as a single EU based on shared trust. The litmus test is based on a common Privileged Ignition Access level.
 
@@ -31,7 +30,7 @@ This guide is provided to orient stakeholders to considerations and risks associ
 
 **Hosting**. A model offering Ignition services or compute resources to EUs. Hosting is often associated with cloud services, shared resources, and a shared responsibility model. Hosted models can offer single tenancy or multi-tenancy for each Ignition Gateway.
 
-**Ignition Service Provider** ("Host"). A stakeholder who manages Ignition-based infrastructure for the benefit of other parties. This often relies on Cloud Service Providers, but does not need to. <mark>Hosting multi-tenant applications requires Ignition Cloud Edition, which is available through the AWS Marketplace and Azure Marketplace.</mark> Hosts may offer other services such as application customization, validation, documentation, regulatory compliance, or technical capabilities.
+**Ignition Service Provider** ("Host"). A stakeholder who manages Ignition-based infrastructure for the benefit of other parties. This often relies on Cloud Service Providers, but does not need to for single-tenant hosting. Multi-tenant hosting requires Ignition Cloud Edition, which is available through the AWS Marketplace and Azure Marketplace. Hosts may offer other services such as application customization, validation, documentation, regulatory compliance, or technical capabilities.
 
 **Ignition Management Model**. The model describes the management of Ignition systems. Reference options are: customer managed, hosted, and multi-tenant hosted. *Customer managed* most closely resembles an on-premises or "traditional" IT model, although it can include cloud computing. The *hosted* model is defined by a host managing Ignition-based infrastructure for the benefit of other parties. *Multi-tenant* adds the option of multiple EUs accessing common Ignition Applications and inherently limits Privileged Access.
 
@@ -63,7 +62,7 @@ These diagrams provide conceptual frameworks for Ignition Shared Responsibility 
 
 Figure 1 offers possible roles and responsibilities between stakeholders of hosted or multi-tenant Ignition-based systems in the context of traditional SaaS/PaaS/IaaS (XaaS) models. Notably, the role of Inductive Automation is to provide Ignition software for customer use. Inductive Automation does not offer XaaS services, and does not have access to customer data, networks, or systems.
 
-![Shared Responsibility Model comparing Customer Managed, IaaS, PaaS, and SaaS responsibilities for Inductive Automation, the End User, and the Ignition Service Provider](shared-responsibility-model.png)
+*\[Image: shared-responsibility-model.png. Shared Responsibility Model comparing Customer Managed, IaaS, PaaS, and SaaS responsibilities for Inductive Automation, the End User, and the Ignition Service Provider\]*
 
 *Figure 1: Shared Responsibility Model*
 
@@ -71,7 +70,7 @@ Figure 1 offers possible roles and responsibilities between stakeholders of host
 
 Figure 2 is intended to communicate notional roles and responsibilities associated with stakeholder models. Bold text indicates key roles. Blue text highlights responsibilities with designation options. "Owns infrastructure" refers to the responsibilities listed, not necessarily physical ownership.
 
-![Example roles for Customer Managed, Hosted, and Multi-Tenant Hosted models, with a legend of key, optional, and not allowed roles](shared-responsibility-model-example-roles.png)
+*\[Image: shared-responsibility-model-example-roles.png. Example roles for Customer Managed, Hosted, and Multi-Tenant Hosted models, with a legend of key, optional, and not allowed roles\]*
 
 *Figure 2: Example Roles for Shared Responsibility Model*
 
@@ -79,11 +78,11 @@ Figure 2 is intended to communicate notional roles and responsibilities associat
 
 Figures 3 and 4 are intended to communicate the use of shared versus dedicated resources. From an Ignition perspective, maintaining a dedicated Gateway per EU (Figure 3) constitutes single tenancy, even when hosted. Figure 4 shows multiple EUs accessing common Ignition applications on the same Gateway, which constitutes Ignition application multi-tenancy. Sharing resources between EUs adds risk compared to dedicating resources for each EU. Figure 3 Ignition architectures tend to be lower risk than Figure 4 Ignition architectures.
 
-![Single-tenant architectures with a dedicated Ignition Gateway per End User, customer managed and hosted](single-tenant-resource-view.png)
+*\[Image: single-tenant-resource-view.png. Single-tenant architectures with a dedicated Ignition Gateway per End User, customer managed and hosted\]*
 
 *Figure 3: Ignition Management Model Resource View (Single Tenant)*
 
-![Multi-tenant architectures where Ignition Gateways support multiple End Users, simple and complex hosted examples](multi-tenant-resource-view.png)
+*\[Image: multi-tenant-resource-view.png. Multi-tenant architectures where Ignition Gateways support multiple End Users, simple and complex hosted examples\]*
 
 *Figure 4: Ignition Management Model Resource View (Multi-tenant)*
 
@@ -99,24 +98,24 @@ Increasing customization of Ignition applications increases overall risk for all
 
 Stakeholders can be exposed to unwelcome risk based on practices by other connected parties. This can stem purely from differences in requirements, and is exacerbated by poor practices. Clear expectations and rules among stakeholders are needed with Shared Responsibility Models. Consider a notional example with "low-impact", "medium-impact", and "high-impact" systems:
 
-* *Host* offers an Ignition Cloud Edition hosted system properly secured for "medium-impact".
-* *EU1* connects a sensitive, well secured "high-impact" system to *Host*.
-* *EU2's* system is "low-impact". *EU2* has accepted the risk associated with their lack of security controls and weak practices, including multiple uncontrolled third party connections, based on their risk profile.
-* Clearly, *EU2* connecting to *Host* poses a problem for *EU1*. From the perspective of *EU1*, unknown third party connections are indirectly connected to their system, and the hosting service inadequately protects common connection points.
+- *Host* offers an Ignition Cloud Edition hosted system properly secured for "medium-impact".
+- *EU1* connects a sensitive, well secured "high-impact" system to *Host*.
+- *EU2's* system is "low-impact". *EU2* has accepted the risk associated with their lack of security controls and weak practices, including multiple uncontrolled third party connections, based on their risk profile.
+- Clearly, *EU2* connecting to *Host* poses a problem for *EU1*. From the perspective of *EU1*, unknown third party connections are indirectly connected to their system, and the hosting service inadequately protects common connection points.
 
 Separating Ignition-based environments by impact, requirements, risk appetite, or application type can help manage overall risk. Clear communication of intended usage and expectations is important for a common understanding among all stakeholders.
 
 ### Privileged Access
 
-Ignition privileged access is defined as the Ignition Designer or Gateway Configuration roles<mark>, Gateway API access through API keys, and access to Secrets Management</mark>. Any privileged Ignition access grants full capabilities across the entire Ignition Gateway by design. <mark>API keys can modify configuration, tags, and projects through the Gateway API, so they should not be issued to tenant End Users. Privileged users can also obtain decrypted secret values, so secrets and Secret Providers should be managed only by the licensee and trusted parties.</mark> Ignition licensing does not permit privileged access from multiple EUs on the same Ignition Gateway. Ignition privileged access should be considered as a single security role by design, managed at a per-Gateway level. Privileged access may be granted to a trusted party by an EU, such as a System Integrator, partner, or host. Pay special attention to EUs who may be competitors on the same Gateway. Lower level privileged access, such as root level operating system permissions, should be approached with the same understanding. <mark>Since Ignition 8.3, Gateway configuration, project resources, and internally stored secrets are kept as files on disk, so file system access is equivalent to configuration access.</mark>
+Ignition privileged access is defined as the Ignition Designer or Gateway Configuration roles, Gateway API access through API keys, and access to Secrets Management. Any privileged Ignition access grants full capabilities across the entire Ignition Gateway by design. API keys can modify configuration, tags, and projects through the Gateway API, so they should not be issued to tenant End Users. Privileged users can also obtain decrypted secret values, so secrets and Secret Providers should be managed only by the licensee and trusted parties. Ignition licensing does not permit privileged access from multiple EUs on the same Ignition Gateway. Ignition privileged access should be considered as a single security role by design, managed at a per-Gateway level. Privileged access may be granted to a trusted party by an EU, such as a System Integrator, partner, or host. Pay special attention to EUs who may be competitors on the same Gateway. Lower level privileged access, such as root level operating system permissions, should be approached with the same understanding. This includes file system access: since Ignition 8.3, Gateway configuration, project resources, and internally stored secrets are kept as files on disk, so anyone who can read or write the Gateway's files effectively has configuration access.
 
 ### Data Management
 
 Data confidentiality, integrity, and availability are often important considerations for End Users. Consider data classification. Consider how data is being stored and managed. Co-mingling of EU data within common databases or services adds risk to stakeholders. Consider the entire data lifecycle, including planning, backups, access, management, and deletion.
 
-### <mark>AI and Agent Access</mark>
+### AI and Agent Access
 
-<mark>Ignition 2027 adds Catalyst AI features, including agents, the Perspective AI Chat component, and an MCP server. Agents are defined Gateway-wide and can use external model providers. Consider what tenant data could be sent to third-party model providers and any data residency requirements. On a shared Gateway, use dedicated agents and MCP connections for each EU, with security levels matching that EU.</mark>
+Ignition 2027 adds Catalyst AI features, including agents, the Perspective AI Chat component, and an MCP server. Agents are defined Gateway-wide and can use external model providers. Consider what tenant data could be sent to third-party model providers and any data residency requirements. On a shared Gateway, use dedicated agents and MCP connections for each EU, with security levels matching that EU.
 
 ### End User Site Network Connections
 
@@ -130,7 +129,7 @@ Ignition Cloud Edition is not intended to be connected directly to devices or cy
 
 Broad Ignition application access by users, especially privileged access and Internet connectivity, creates an attack surface. Protecting or minimizing this surface, such as via secure remote access or private networks, can help decrease risk. Cloud providers offer industry best practices such as "well architected frameworks". User access should be protected and separated from other Ignition network segments such as databases, OT devices, and Enterprise or web services. EUs should be separated from each other in a multi-tenant construct.
 
-## <mark>Appendix A - Extra Considerations</mark>
+## Appendix A - Extra Considerations
 
 Extra consideration is needed when using Ignition as a hosted or multi-tenant system. It is ultimately the End User's and Host's responsibility to determine needs for their use case.
 
@@ -138,80 +137,80 @@ It is best to include all stakeholders early and start with the [Ignition Securi
 
 ### Planning
 
-* What services are going to be provided?
-* What is the intended environment and use?
-* Are service level agreements <mark>(SLA)</mark> needed?
-* Are separate environments used (for example, Dev, Test, Prod)?
-    * See [Ignition 8 Deployment Best Practices](https://inductiveautomation.com/resources/article/ignition-8-deployment-best-practices).
-* How do application changes work? Is there a workflow?
-* Does the plan cover upgrading and patching Ignition servers?
-    * <mark>Ignition 2027 moves to annual releases with Long Term Support (LTS) designations and five years of security updates per release. Upgrades to 2027 are only supported from 8.3, third-party modules need 2027-compatible versions, and downloads now come from releases.inductiveautomation.com, which may need to be allowed through firewalls. See the [8.3 to 2027 Upgrade Guide](https://docs.inductiveautomation.com/docs/2027/getting-started/installing-and-upgrading/ignition-8-upgrade-guide/83to2027-upgrade-guide).</mark>
-    * <mark>On Ubuntu 24.04 and later, [Ignition Cloud Edition](https://docs.inductiveautomation.com/docs/2027/other-editions/ignition-cloud-edition) can restart automatically when `needrestart` patches a related package unless an exception is added. Plan maintenance windows accordingly.</mark>
-* Does the plan cover testing?
-* Does the plan cover data retention?
-* Does the plan cover backups, disaster recovery, and business continuity?
-* Does the plan cover project decommissioning?
-* How does the user lifecycle work, including agreement, billing, connection, usage, modification, scaling, and decommissioning?
-* Is multi-factor authentication needed?
-* What are EU auditing requirements?
-* Can existing IT or OT support the proposed architecture?
-* Are security service providers, incident responders, or other stakeholders needed?
+- What services are going to be provided?
+- What is the intended environment and use?
+- Are service level agreements (SLA) needed?
+- Are separate environments used (for example, Dev, Test, Prod)?
+  - See [Ignition 8 Deployment Best Practices](https://inductiveautomation.com/resources/article/ignition-8-deployment-best-practices).
+- How do application changes work? Is there a workflow?
+- Does the plan cover upgrading and patching Ignition servers?
+  - Ignition 2027 moves to annual releases with Long Term Support (LTS) designations and five years of security updates per release. Upgrades to 2027 are only supported from 8.3, third-party modules need 2027-compatible versions, and downloads now come from releases.inductiveautomation.com, which may need to be allowed through firewalls. See the [8.3 to 2027 Upgrade Guide](https://docs.inductiveautomation.com/docs/2027/getting-started/installing-and-upgrading/ignition-8-upgrade-guide/83to2027-upgrade-guide).
+  - On Ubuntu 24.04 and later, [Ignition Cloud Edition](https://docs.inductiveautomation.com/docs/2027/other-editions/ignition-cloud-edition) can restart automatically when `needrestart` patches a related package unless an exception is added. Plan maintenance windows accordingly.
+- Does the plan cover testing?
+- Does the plan cover data retention?
+- Does the plan cover backups, disaster recovery, and business continuity?
+- Does the plan cover project decommissioning?
+- How does the user lifecycle work, including agreement, billing, connection, usage, modification, scaling, and decommissioning?
+- Is multi-factor authentication needed?
+- What are EU auditing requirements?
+- Can existing IT or OT support the proposed architecture?
+- Are security service providers, incident responders, or other stakeholders needed?
 
 ### Monitoring
 
-* Establish a plan for monitoring your cloud environment.
-* Is security monitoring provided?
-* Is performance monitoring covered?
-* Is this being handled by a cloud provider or other service provider?
-* What are the in-house responsibilities?
+- Establish a plan for monitoring your cloud environment.
+- Is security monitoring provided?
+- Is performance monitoring covered?
+- Is this being handled by a cloud provider or other service provider?
+- What are the in-house responsibilities?
 
 ### Architecture
 
-#### <mark>Secure Data Sent to the Cloud</mark>
+#### Secure Data Sent to the Cloud
 
-When sending data to the cloud, consider security options at all possible layers. Many industrial communication protocols fail to meet basic modern security standards. External security controls are often needed. It is a generally accepted best practice to connect OT devices to a local Gateway that supports secure connectivity. From there, data can be transmitted via a variety of methods that support strong encryption (Ignition's Gateway Network, OPC UA, MQTT, REST API endpoints). <mark>Ignition 2027 Gateways only accept Gateway Network connections from 8.3 or 2027 Gateways, so Edge or on-premises Gateways sending data to a 2027 host must run 8.3 or later.</mark> Note that some customers have preferences (or legal requirements) specifying geographic areas or designated networks. The generally accepted best practice is to secure the underlying network transport layer below the application communication layer when practical.
+When sending data to the cloud, consider security options at all possible layers. Many industrial communication protocols fail to meet basic modern security standards. External security controls are often needed. It is a generally accepted best practice to connect OT devices to a local Gateway that supports secure connectivity. From there, data can be transmitted via a variety of methods that support strong encryption (Ignition's Gateway Network, OPC UA, MQTT, REST API endpoints). Ignition 2027 Gateways only accept Gateway Network connections from 8.3 or 2027 Gateways, so Edge or on-premises Gateways sending data to a 2027 host must run 8.3 or later. Note that some customers have preferences (or legal requirements) specifying geographic areas or designated networks. The generally accepted best practice is to secure the underlying network transport layer below the application communication layer when practical.
 
-#### <mark>Plan for Scale and Availability</mark>
+#### Plan for Scale and Availability
 
 When developing a cloud Ignition architecture, ask the following questions:
 
-* When do you plan to separate out the Front-End and Back-End?
-    * <mark>Only Gateways that End Users access need Ignition Cloud Edition. Back-End Gateways that End Users do not access can use standard (perpetual) licenses.</mark>
-* When do you plan on adding new I/O servers?
-* When do you plan on adding new Front-End servers?
-* What is your plan for high availability or redundancy?
-    * <mark>Ignition 2027 adds a Redundancy Advisor, Core Historian redundancy and scheduled backups, and OPC UA redundancy. Ignition Cloud Edition can only fail over to another Cloud Edition Gateway, so consider placing redundant Gateways in separate Availability Zones.</mark>
+- When do you plan to separate out the Front-End and Back-End?
+- When do you plan on adding new I/O servers?
+- When do you plan on adding new Front-End servers?
+- What is your plan for high availability or redundancy?
+  - Ignition 2027 adds a Redundancy Advisor, Core Historian redundancy and scheduled backups, and OPC UA redundancy. Ignition Cloud Edition can only fail over to another Cloud Edition Gateway, so consider placing redundant Gateways in separate Availability Zones.
 
 ### Customer Isolation
 
 With multiple customers leveraging a single Gateway, it is important to isolate each End User's (EU) project(s), device(s), and data. While role-based access control (RBAC) is offered, more complete segmentation is often needed.
 
-* Have a plan for the lifecycle of customer data and service instances, including creation, modification, maintenance, and removal. Favor automation.
-    * <mark>In Ignition 2027, partial Gateway exports (`.gwex`) can be imported without disrupting the rest of the Gateway, so a template of per-customer resources can be imported for each new EU. The Enterprise Administration Module (EAM) can help manage many hosted Gateways.</mark>
+- Have a plan for the lifecycle of customer data and service instances, including creation, modification, maintenance, and removal. Favor automation.
+  - In Ignition 2027, partial Gateway exports (`.gwex`) can be imported without disrupting the rest of the Gateway, so a template of per-customer resources can be imported for each new EU. The Enterprise Administration Module (EAM) can help manage many hosted Gateways.
 
 #### Questions on Overall Segmentation
 
-* How is data being segmented?
-* How are tags being segmented?
-* How are customers being isolated from each other?
-* For connections via MQTT/Sparkplug, does each customer have an Access Control List (ACL) that contains data publishing and subscription access?
-* <mark>Use a separate identity provider (IdP) for each EU's project for authentication and authorization. Ignition 2027 supports multiple IdPs per Gateway or per project, which users choose from at login.</mark>
-    * Identity can be centrally managed, or configured to be delegated for EU management with a separate IdP per EU.
-    * <mark>If the Gateway home page's Access permission is set to Authenticated, every EU who signs in can see the full IdP list, so choose IdP names and icons with care.</mark>
-* What customer projects need to be separated?
-* What network segmentation is needed?
-    * Consider IEC 62443 "zones and conduits", the "Purdue Model", and cloud "well architected frameworks".
-* What external security controls or services are needed?
-* What common services are needed? Are separate credentials needed?
-    * <mark>Consider separate credentials per EU for cloud service connections, such as the AWS Connector added in Ignition 2027.</mark>
+- How is data being segmented?
+- How are tags being segmented?
+- How are customers being isolated from each other?
+- For connections via MQTT/Sparkplug, does each customer have an Access Control List (ACL) that contains data publishing and subscription access?
+- Which identity provider (IdP) will each EU's project use for authentication and authorization?
+  - A separate IdP for each EU's project is recommended. Ignition 2027 supports multiple IdPs per Gateway or per project, which users choose from at login.
+  - Each EU's IdP can be managed centrally by the host, or delegated to the EU to manage.
+  - If the Gateway home page's Access permission is set to Authenticated, every EU who signs in can see the full IdP list, so choose IdP names and icons with care.
+- What customer projects need to be separated?
+- What network segmentation is needed?
+  - Consider IEC 62443 "zones and conduits", the "Purdue Model", and cloud "well architected frameworks".
+- What external security controls or services are needed?
+- What common services are needed? Are separate credentials needed?
+  - Consider separate credentials per EU for cloud service connections, such as the AWS Connector added in Ignition 2027.
 
 #### Ideas on Separating Customer Projects
 
-* If customer projects should be hidden from other End Users, they can be hidden from the launch page by selecting **Hide from Launch Page and Native Apps** in **Project Properties**. Links to projects will need to be provided to End Users (single domain or direct project links, subdomains, separate domains, and so on).
-* Separate access outside Ignition with external technologies such as load balancers.
-* Separate Tag Providers.
-* Separate Alarm Journal profiles.
-* Separate audit logs.
-    * <mark>Fresh Ignition 2027 installs include a default Audit Profile set as the Gateway's audit profile, so define a separate audit profile for each EU's project. Ignition 2027 also adds a `previous_value` column to audit tables and changes the actor format, so review existing per-EU audit tables and reports when upgrading.</mark>
-* Separate user sources.
-* Separate customer data on a per user basis (for example, databases, schemas, tables). Minimize data intermingling.
+- If customer projects should be hidden from other End Users, they can be hidden from the launch page by selecting **Hide from Launch Page and Native Apps** in **Project Properties**. Links to projects will need to be provided to End Users (single domain or direct project links, subdomains, separate domains, and so on).
+- Separate access outside Ignition with external technologies such as load balancers.
+- Separate Tag Providers.
+- Separate Alarm Journal profiles.
+- Separate audit logs.
+  - Fresh Ignition 2027 installs include a default Audit Profile set as the Gateway's audit profile, so define a separate audit profile for each EU's project.
+- Separate user sources.
+- Separate customer data on a per user basis (for example, databases, schemas, tables). Minimize data intermingling.
